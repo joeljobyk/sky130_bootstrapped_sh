@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Sky130 Bootstrapped Sample-and-Hold + Zero-Overshoot Buffer
+# Sky130 Bootstrapped Sample-and-Hold + Zero-Overshoot Buffer
 
 ### A 0.2 V – 1.4 V track-and-hold that stays linear, quiet and fast — drawn, simulated and verified 100 % open-source.
 
@@ -24,7 +24,7 @@
 
 <div align="center">
 
-| 🔋 S&H core current | 📉 5 µs hold droop | 🎯 Signal range | 🌊 Buffer overshoot |
+| S&H core current | 5 µs hold droop | Signal range | Buffer overshoot |
 | :---: | :---: | :---: | :---: |
 | **0.21 µA** @ 1.8 V | **0.020 mV** (27 °C) | **0.2 – 1.4 V** | **0** / **0** (over / under) |
 
@@ -183,16 +183,16 @@ Simulated with `spice/final_schematic_run.spice` (`tt`, 27 °C unless noted).
 
 | Parameter | Proposal target | Simulated result | Status |
 | :--- | :---: | :---: | :---: |
-| **Input / output range** | `0.2 – 1.4 V` | **`0.2 – 1.4 V`** — clean, flat tracking | ✅ |
-| **S&H current** (`1.8 V`, `VDD1`) | — | **`0.21 µA`** avg | ✅ |
-| **Buffer current** (`3.3 V`, `VDD`) | `150` typ / `300` max µA | **`591 µA`** avg | ⚠️ above target — deliberate trade for zero-overshoot drive into 10 pF |
-| **5 µs hold droop** (27 °C) | `0.1` typ / `0.5` max mV | **`0.020 mV`** (identical on `Vsample` and `VOUT`) | ✅ |
-| **5 µs hold droop** (110 °C) | `0.5` max mV | **`0.163 mV`** (`Vsample`) / **`0.164 mV`** (`VOUT`) | ✅ |
-| **Error near LOW** (`0.2 V`) | `±2` typ / `±10` max mV | **`−1.14 mV`** (`Vsample`) / **`−7.94 mV`** (`VOUT`) | ✅ inside max |
-| **Error near HIGH** (`1.4 V`) | `±2` typ / `±10` max mV | **`−8.77 mV`** (`Vsample`) / **`−12.95 mV`** (`VOUT`) | ⚠️ `Vsample` inside max; `VOUT` ≈ 3 mV outside — tuning candidate |
-| **THD** (100 kHz sine, 1 MHz clk) | `60` min / `70` typ dB | *pending sampled-point FFT* | 🕒 raw staircase `fourier` reports `6.32 %` because of the inherent 900 kHz sampling image |
+| **Input / output range** | `0.2 – 1.4 V` | **`0.2 – 1.4 V`** — clean, flat tracking | Pass |
+| **S&H current** (`1.8 V`, `VDD1`) | — | **`0.21 µA`** avg | Pass |
+| **Buffer current** (`3.3 V`, `VDD`) | `150` typ / `300` max µA | **`591 µA`** avg | Above target - deliberate trade for zero-overshoot drive into 10 pF |
+| **5 µs hold droop** (27 °C) | `0.1` typ / `0.5` max mV | **`0.020 mV`** (identical on `Vsample` and `VOUT`) | Pass |
+| **5 µs hold droop** (110 °C) | `0.5` max mV | **`0.163 mV`** (`Vsample`) / **`0.164 mV`** (`VOUT`) | Pass |
+| **Error near LOW** (`0.2 V`) | `±2` typ / `±10` max mV | **`−1.14 mV`** (`Vsample`) / **`−7.94 mV`** (`VOUT`) | Pass (inside max) |
+| **Error near HIGH** (`1.4 V`) | `±2` typ / `±10` max mV | **`−8.77 mV`** (`Vsample`) / **`−12.95 mV`** (`VOUT`) | Partial - `Vsample` inside max; `VOUT` about 3 mV outside, tuning candidate |
+| **THD** (100 kHz sine, 1 MHz clk) | `60` min / `70` typ dB | *pending sampled-point FFT* | Pending - raw staircase `fourier` reports `6.32 %` because of the inherent 900 kHz sampling image |
 
-> ✅ meets spec · ⚠️ outside a target or only partly inside · 🕒 pending — all values come straight from the ngspice runs in [`spice/`](spice/).
+> Pass: meets spec. Above target / Partial: outside a target or only partly inside. Pending: not yet run. All values come straight from the ngspice runs in [`spice/`](spice/).
 
 ---
 
@@ -338,9 +338,3 @@ Open the schematics with `xschem xschem/final.sch`.
 ## License
 
 Released under the **Apache License 2.0** — see [`LICENSE`](LICENSE).
-
-<div align="center">
-
-Designed by [@joeljobyk](https://github.com/joeljobyk) for **Chipalooza Challenge #4** · ⭐ if you like open-source analog design
-
-</div>
