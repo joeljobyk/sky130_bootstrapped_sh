@@ -1,0 +1,44 @@
+* Sky130 Two-Stage PMOS-Input Miller OTA (Fast, Zero-Overshoot Tracking)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+
+.subckt miller_buffer VINP VINN VOUT VDD VSS
+* Bias diode (20 uA reference)
+Iref vbias VSS 20u
+XM8  vbias vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1.0 W=12.0 m=1
+
+* First stage: 100 uA tail (m=5)
+XM5  ntail vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1.0 W=12.0 m=5
+XM1  n1    VINN  ntail ntail sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=32.0 m=1
+XM2  n2    VINP  ntail ntail sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=32.0 m=1
+XM3  n1    n1    VSS   VSS   sky130_fd_pr__nfet_g5v0d10v5 L=1.0 W=10.0 m=1
+XM4  n2    n1    VSS   VSS   sky130_fd_pr__nfet_g5v0d10v5 L=1.0 W=10.0 m=1
+
+* Second stage: 440 uA (m=22) for fast rising edge
+XM6  VOUT  n2    VSS   VSS   sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=80.0 m=1
+XM7  VOUT  vbias VDD   VDD   sky130_fd_pr__pfet_g5v0d10v5 L=1.0 W=12.0 m=22
+
+* Larger Cc + Rz for high phase margin (kills overshoot spike)
+Rz   n2    ncomp 1000
+Cc   ncomp VOUT  3.5p
+.ends miller_buffer
+
+VDD  vdd 0 3.3
+VSS  vss 0 0
+VIN  vin 0 DC 0.8 PULSE(0.2 1.4 100n 2n 2n 500n 1u)
+XBUF vin vout vout vdd vss miller_buffer
+CL   vout 0 10p
+RL   vout 0 100k
+
+.control
+  op
+  print v(xbuf.vbias) v(xbuf.ntail) v(xbuf.n1) v(xbuf.n2) v(vout)
+  print abs(i(VDD))*1e6
+
+  tran 0.5n 1.2u
+  meas tran vpeak MAX v(vout) FROM=0.1u TO=0.3u
+  meas tran vmin  MIN v(vout) FROM=0.6u TO=0.8u
+  print vpeak vmin
+
+  plot v(vin) v(vout) title "Zero-Overshoot Fast Buffer Tracking (0.2V - 1.4V)"
+.endc
+.end

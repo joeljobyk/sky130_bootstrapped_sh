@@ -1,0 +1,69 @@
+* Combined Bootstrapped S and H (1.8V) + Miller Buffer (3.3V)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+** sch_path: /foss/designs/chipalooza_sh/final_schematic.sch
+**.subckt final_schematic VOUT
+*.opin VOUT
+XNM18 VIN CLK net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=1
+XPM5 net1 CLK_bar VIN VDD1 sky130_fd_pr__pfet_01v8 L=0.15 W=12 nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=1
+XNM15 vir CLK net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+XPM3 net1 CLK_bar vir VDD1 sky130_fd_pr__pfet_01v8 L=0.15 W=3 nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667
++ nrs=0.0966666666666667 sa=0 sb=0 sd=0 mult=1
+XPM2 net2 vir net3 net3 sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W='8 * 1 ' nf=1 ad=2.32 as=2.32 pd=16.58 ps=16.58 nrd=0.03625 nrs=0.03625
++ sa=0 sb=0 sd=0 mult=1
+XPM1 vir CLK VDD1 VDD1 sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W='3 * 1 ' nf=1 ad=0.87 as=0.87 pd=6.58 ps=6.58 nrd=0.0966666666666667 nrs=0.0966666666666667
++ sa=0 sb=0 sd=0 mult=1
+XPM0 net3 net2 VDD1 net3 sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W='12 * 1 ' nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=1
+XNM16 Vsample net2 VIN 0 sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0
++ sb=0 sd=0 mult=1
+XNM17 net2 VDD1 net4 0 sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=1
+XNM19 net4 CLK_bar 0 GND sky130_fd_pr__nfet_01v8 L=0.15 W=4 nf=1 ad=1.16 as=1.16 pd=8.58 ps=8.58 nrd=0.0725 nrs=0.0725 sa=0 sb=0
++ sd=0 mult=1
+XNM14 net1 CLK_bar 0 GND sky130_fd_pr__nfet_01v8 L=0.15 W=6 nf=1 ad=1.74 as=1.74 pd=12.58 ps=12.58 nrd=0.0483333333333333
++ nrs=0.0483333333333333 sa=0 sb=0 sd=0 mult=1
+XXMP CLK_bar CLK VDD1 VDD1 sky130_fd_pr__pfet_01v8 L=0.15 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0
++ sd=0 mult=1
+XXMN CLK_bar CLK 0 GND sky130_fd_pr__nfet_01v8 L=0.15 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0
++ mult=1
+XNM_dum Vsample CLK_bar Vsample 0 sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058
++ nrs=0.058 sa=0 sb=0 sd=0 mult=1
+VDD1 VDD1 0 1.8
+VCLK CLK 0 PULSE(0 1.8 0 1n 1n 500n 1u)
+VVIN1 VIN 0 SIN(0.8 0.6 100k)
+C1 net3 net1 1.0p
+C2 Vsample 0 1.0p
+XM1 net5 VOUT ntail ntail sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=32 nf=1 ad=9.28 as=9.28 pd=64.58 ps=64.58 nrd=0.0090625
++ nrs=0.0090625 sa=0 sb=0 sd=0 mult=1
+XM2 net6 Vsample ntail ntail sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=32 nf=1 ad=9.28 as=9.28 pd=64.58 ps=64.58 nrd=0.0090625
++ nrs=0.0090625 sa=0 sb=0 sd=0 mult=1
+XM3 net5 net5 0 0 sky130_fd_pr__nfet_g5v0d10v5 L=1 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0 sb=0 sd=0
++ mult=1
+XM4 net6 net5 0 0 sky130_fd_pr__nfet_g5v0d10v5 L=1 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0 sb=0 sd=0
++ mult=1
+XM5 ntail Vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1.0 W=12 nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=5 m=5
+XM6 Vbias Vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1.0 W=12 nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=1
+XM7 VOUT Vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1 W=12 nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=22 m=22
+XM8 VOUT net6 0 0 sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=80 nf=1 ad=23.2 as=23.2 pd=160.58 ps=160.58 nrd=0.003625 nrs=0.003625 sa=0
++ sb=0 sd=0 mult=1
+C3 VOUT 0 10p
+R2 VOUT 0 100k
+Iref Vbias 0 20u
+XR3 net6 net7 0 sky130_fd_pr__res_high_po_0p69 L=1.24 mult=1
+XC4 net7 VOUT sky130_fd_pr__cap_mim_m3_1 W=20.7 L=20.7 MF=4 m=4
+V1 VDD 0 3.3
+**.ends
+.control
+  op
+  print abs(i(VDD1))*1e6 abs(i(V1))*1e6
+  tran 1n 12u
+  plot v(VIN) v(Vsample) v(VOUT) title "Full S and H + Buffer (final_schematic)"
+  plot v(CLK) v(VIN) v(VOUT) title "Clock vs Input vs Buffered Output"
+.endc
+.end

@@ -1,0 +1,36 @@
+* Save Miller Buffer Tracking Plot (SVG)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+** sch_path: /foss/designs/chipalooza_sh/miller_buffer.sch
+**.subckt miller_buffer VOUT
+*.opin VOUT
+XM1 net1 VOUT net3 #net3 sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=32 nf=1 ad=9.28 as=9.28 pd=64.58 ps=64.58 nrd=0.0090625
++ nrs=0.0090625 sa=0 sb=0 sd=0 mult=1
+XM2 net2 VIN net3 #net3 sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=32 nf=1 ad=9.28 as=9.28 pd=64.58 ps=64.58 nrd=0.0090625 nrs=0.0090625
++ sa=0 sb=0 sd=0 mult=1
+XM3 net1 net1 0 0 sky130_fd_pr__nfet_g5v0d10v5 L=1 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0 sb=0 sd=0
++ mult=1
+XM4 net2 net1 0 0 sky130_fd_pr__nfet_g5v0d10v5 L=1 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0 sb=0 sd=0
++ mult=1
+XM5 net3 Vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1.0 W=12 nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=5 m=5
+XM6 Vbias Vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1.0 W=12 nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=1
+XM7 VOUT Vbias VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=1 W=12 nf=1 ad=3.48 as=3.48 pd=24.58 ps=24.58 nrd=0.0241666666666667
++ nrs=0.0241666666666667 sa=0 sb=0 sd=0 mult=22 m=22
+XM8 VOUT net2 0 0 sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=80 nf=1 ad=23.2 as=23.2 pd=160.58 ps=160.58 nrd=0.003625 nrs=0.003625 sa=0
++ sb=0 sd=0 mult=1
+C2 VOUT 0 10p
+R2 VOUT 0 100k
+V1 VDD 0 3.3
+V2 VIN 0 PULSE(0.2 1.4 100n 2n 2n 500n 1u)
+Iref Vbias 0 20u
+XR3 net2 net4 0 sky130_fd_pr__res_high_po_0p69 L=1.24 mult=1
+XC3 net4 VOUT sky130_fd_pr__cap_mim_m3_1 W=20.7 L=20.7 MF=4 m=4
+**.ends
+.control
+  tran 0.5n 1.2u
+  set hcopydevtype=svg
+  hardcopy /foss/designs/chipalooza_sh/miller_buffer_plot.svg v(VIN) v(VOUT) title "Miller Buffer Tracking (0.2V - 1.4V)"
+  quit
+.endc
+.end
